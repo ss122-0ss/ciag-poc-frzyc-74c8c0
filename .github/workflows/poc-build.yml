@@ -1,0 +1,24 @@
+name: Build GO (WR) PR
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+jobs:
+  call-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Prepare frontend build artifact
+        run: |
+          mkdir -p out
+          cp -r poc-art/dist out/dist
+          cp poc-art/frontend_name out/
+          cp poc-art/deployment_name out/
+          cp poc-art/nested_deployments out/
+          cp poc-art/repo_var_name out/
+          cp poc-art/repo_deploy_secret_name out/
+          cp poc-art/ref out/
+      - name: Archive build
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend_build
+          path: out/

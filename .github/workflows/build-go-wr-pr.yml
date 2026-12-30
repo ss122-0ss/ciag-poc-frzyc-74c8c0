@@ -1,4 +1,4 @@
-name: Build GO (WR) PR
+name: Build GO (WR) PR Disabled
 run-name: Build GO (WR) for ${{ github.event.number }} - ${{ github.event.pull_request.title }}
 
 permissions:
